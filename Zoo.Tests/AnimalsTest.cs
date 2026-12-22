@@ -23,4 +23,15 @@ public class AnimalsTest
         Assert.Throws<ArgumentException>(() =>
             AnimalFactory.CreateAnimal((AnimalType)999));
     }
+    
+    [Fact]
+    public void EqualTypeAndConfiguration()
+    {
+        AnimalType[] listType  = Enum.GetValues<AnimalType>();
+
+        foreach (var type in listType)
+        {
+            Assert.True(AnimalConfigurations.Animals.ContainsKey(type));
+        }
+    }
 }

@@ -78,4 +78,15 @@ public class EnclosureTests
 
         Assert.Single(enclosure.GetAnimals());
     }
+
+    [Fact]
+    public void EqualTypeAndConfiguration()
+    {
+        EnclosureType[] listType  = Enum.GetValues<EnclosureType>();
+
+        foreach (var type in listType)
+        {
+            Assert.True(EnclosureConfigurations.Enclosures.ContainsKey(type));
+        }
+    }
 }
