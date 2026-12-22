@@ -1,5 +1,4 @@
-﻿using System;
-using System.Collections.Generic;
+﻿using Zoo.Animals;
 
 namespace Zoo
 {
@@ -35,7 +34,7 @@ namespace Zoo
             Console.Clear();
             Console.ForegroundColor = ConsoleColor.Yellow;
             Console.WriteLine("======================================================================");
-            Console.WriteLine($"                     ВОЛЬЕР: {name.ToUpper()}");
+            Console.WriteLine($"                     ВОЛЬЕР: {name.ToUpperInvariant()}");
             Console.WriteLine("======================================================================");
             Console.ResetColor();
 
@@ -72,5 +71,8 @@ namespace Zoo
             Console.ResetColor();
             Console.ReadKey();
         }
+        
+        internal static string GetStringGender(Animal animal) =>
+            animal.Gender == Gender.Male ? "Самец" : "Самка";
     }
 }

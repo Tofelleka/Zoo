@@ -1,0 +1,37 @@
+﻿using Zoo.Animals;
+
+namespace Zoo.Enclosures
+{
+    internal sealed class Enclosure
+    {
+        private readonly List<Animal> _animals;
+
+        internal Enclosure(string name, string description, List<Animal> animals)
+        {
+            ArgumentException.ThrowIfNullOrWhiteSpace(name);
+            ArgumentException.ThrowIfNullOrWhiteSpace(description);
+            ArgumentNullException.ThrowIfNull(animals);
+
+            switch (animals.Count)
+            {
+                case <= 0:
+                    throw new ArgumentException("В вольере должен быть хотя-бы один зверь!", nameof(animals));
+                
+                case >EnclosureConfigurations.MaxCapacity:
+                    throw new ArgumentOutOfRangeException(nameof(animals),
+                        "Количество животных в списке превышает вместимость вольера!");
+            }
+
+            Name = name;
+            Description = description;
+            _animals = [.. animals];
+        }
+
+        internal string Name { get; }
+        internal string Description { get; }
+
+        internal IReadOnlyList<Animal> GetAnimals() => new List<Animal>(_animals);
+
+        internal int CountByGender(Gender gender) => _animals.Count(animal => animal.Gender == gender);
+    }
+}

@@ -1,3 +1,4 @@
 <Solution>
+  <Project Path="Zoo.Tests/Zoo.Tests.csproj" />
   <Project Path="Zoo/Zoo.csproj" />
 </Solution>

@@ -1,36 +1,27 @@
-﻿using System;
+namespace Zoo;
 
-namespace Zoo
+public static class Utils
 {
-    internal static class Utils
+    private static readonly Random Random = new Random();
+
+    internal static int GetRandomNumber(int min, int max) => Random.Next(min, max);
+
+    internal static int ReadNumber()
     {
-        private static Random _random = new Random();
+        var number = -1;
 
-        public static int ReadNumber()
+        while (number < 0)
         {
-            bool isWork = true;
-
-            int numberForReturn = 0;
-
-            while (isWork)
+            if (int.TryParse(Console.ReadLine(), out int userInput) && userInput >= 0)
             {
-                if (int.TryParse(Console.ReadLine(), out int number) && number >= 0)
-                {
-                    isWork = false;
-                    numberForReturn = number;
-                }
-                else
-                {
-                    Console.WriteLine("\n\nНеверный ввод, это должно быть положительное число или 0.");
-                }
+                number = userInput;
             }
-
-            return numberForReturn;
+            else
+            {
+                Console.WriteLine("Требуется положительное число или 0.");
+            }
         }
 
-        public static int GetRandomNumber(int minNumber, int maxNumber)
-        {
-            return _random.Next(minNumber, maxNumber);
-        }
+        return number;
     }
 }

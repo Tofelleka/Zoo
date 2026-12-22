@@ -1,19 +1,19 @@
-﻿using System.Collections.Generic;
+﻿using Zoo.Enclosures;
 
 namespace Zoo
 {
     internal class Zoo
     {
-        private List<Enclosure> _enclosures;
+        private readonly List<Enclosure> _enclosures;
 
         internal Zoo()
         {
-            _enclosures = EnclosureFabric.CreateEnclosures();
+            _enclosures = EnclosureFactory.CreateEnclosures();
         }
 
         internal List<Enclosure> GetEnclosures()
         {
-            return new List<Enclosure>(_enclosures);
+            return [.. _enclosures];
         }
     }
 }

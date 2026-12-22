@@ -1,33 +1,24 @@
-﻿using System.Collections.Generic;
+﻿using Zoo.Animals;
+using Zoo.Enclosures;
 
 namespace Zoo
 {
-    internal class ZooObserver
+    internal class ZooObserver(Zoo zoo)
     {
         private const int ExitCommand = 0;
 
-        private Zoo _zoo;
-
-        internal ZooObserver(Zoo zoo)
-        {
-            _zoo = zoo;
-        }
+        private readonly Zoo _zoo = zoo ?? throw new ArgumentNullException(nameof(zoo));
 
         internal void Run()
         {
-            bool isWork = true;
-
-            while (isWork)
+            while (true)
             {
-                List<string> enclosureLines = new List<string>();
-                List<Enclosure> enclosures = _zoo.GetEnclosures();
+                var enclosures = _zoo.GetEnclosures();
 
-                for (int i = 0; i < enclosures.Count; i++)
-                {
-                    enclosureLines.Add($"  {i + 1} - {enclosures[i].Name}");
-                }
+                var enclosureLines = enclosures.Select((enclosure, index) => $"  {index + 1} - {enclosure.Name}")
+                    .ToList();
 
-                List<string> menuLines = new List<string>
+                var menuLines = new List<string>
                 {
                     $"  {ExitCommand} - Выйти из зоопарка",
                     "",
@@ -36,19 +27,18 @@ namespace Zoo
 
                 Illustrator.ShowMainMenu(enclosureLines, menuLines);
 
-                int userInput = Utils.ReadNumber();
+                var userInput = Utils.ReadNumber();
 
                 if (userInput == ExitCommand)
                 {
-                    isWork = false;
                     break;
                 }
 
-                int index = userInput - 1;
+                --userInput;
 
-                if (index >= 0 && index < enclosures.Count)
+                if (userInput >= 0 && userInput < enclosures.Count)
                 {
-                    VisitEnclosure(enclosures[index]);
+                    VisitEnclosure(enclosures[userInput]);
                 }
                 else
                 {
@@ -59,13 +49,11 @@ namespace Zoo
 
         private void VisitEnclosure(Enclosure enclosure)
         {
-            List<string> animalLines = new List<string>();
+            var animals = enclosure.GetAnimals();
 
-            foreach (Animal animal in enclosure.GetAnimals())
-            {
-                string genderStr = animal.Gender == Gender.Male ? "Самец" : "Самка";
-                animalLines.Add($"  - {animal.Name} ({genderStr}) издает звук: {animal.Sound}");
-            }
+            var animalLines = animals.Select((animal) =>
+                    $"  - {animal.Name} ({Illustrator.GetStringGender(animal)}) издает звук: {animal.Sound}")
+                .ToList();
 
             int males = enclosure.CountByGender(Gender.Male);
             int females = enclosure.CountByGender(Gender.Female);
