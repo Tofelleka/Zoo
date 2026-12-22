@@ -18,6 +18,6 @@ public class AnimalsTest
     public void TypeAnimalError()
     {
         Assert.Throws<ArgumentException>(() =>
-            AnimalFactory.CreateAnimal((AnimalType).999));
+            AnimalFactory.CreateAnimal((AnimalType)999));
     }
 }
