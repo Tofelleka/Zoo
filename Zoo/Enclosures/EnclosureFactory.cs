@@ -12,19 +12,24 @@ namespace Zoo.Enclosures
 
             foreach (var type in enclosuresType)
             {
-                var data = EnclosureConfigurations.Enclosures[type];
-
-                var animals = new List<Animal>();
-
-                var quantityAnimals = Utils.GetRandomNumber(EnclosureConfigurations.MinCapacity,
-                    EnclosureConfigurations.MaxCapacity + 1);
-
-                for (var j = 0; j < quantityAnimals; j++)
+                if (EnclosureConfigurations.Enclosures.TryGetValue(type, out var data))
                 {
-                    animals.Add(AnimalFactory.CreateAnimal(data.animalType));
-                }
+                    var animals = new List<Animal>();
 
-                enclosures.Add(new Enclosure(data.name, data.description, animals));
+                    var quantityAnimals = Utils.GetRandomNumber(EnclosureConfigurations.MinCapacity,
+                        EnclosureConfigurations.MaxCapacity + 1);
+
+                    for (var j = 0; j < quantityAnimals; j++)
+                    {
+                        animals.Add(AnimalFactory.CreateAnimal(data.animalType));
+                    }
+
+                    enclosures.Add(new Enclosure(data.name, data.description, animals));
+                }
+                else
+                {
+                    throw new ArgumentException("Неизвестный тип вольера!");
+                }
             }
 
             return enclosures;
