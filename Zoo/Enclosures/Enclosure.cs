@@ -15,7 +15,7 @@ namespace Zoo.Enclosures
             switch (animals.Count)
             {
                 case <= 0:
-                    throw new ArgumentException("В вольере должен быть хотя-бы один зверь!", nameof(animals));
+                    throw new ArgumentException("В вольере должен быть хотя бы один зверь!", nameof(animals));
                 
                 case >EnclosureConfigurations.MaxCapacity:
                     throw new ArgumentOutOfRangeException(nameof(animals),

@@ -9,7 +9,7 @@ public class EnclosureTests
     [InlineData("", "")]
     [InlineData(" ", " ")]
     [InlineData(null, null)]
-    public void TestNameAndDescriptionWhenNullOrEmpty(string? name, string? description)
+    public void Constructor_NameOrDescriptionNullOrWhiteSpace_ThrowsArgumentException(string? name, string? description)
     {
         var list = new List<Animal>
         {
@@ -21,23 +21,23 @@ public class EnclosureTests
     }
 
     [Fact]
-    public void ListIsNull()
+    public void Constructor_NullList_ThrowsArgumentNullException()
     {
-        Assert.ThrowsAny<ArgumentException>(() =>
-            new Enclosure("1", "1", null));
+        Assert.Throws<ArgumentNullException>(() =>
+            new Enclosure("1", "1", null!));
     }
 
     [Fact]
-    public void ListIsEmpty()
+    public void Constructor_EmptyList_ThrowsArgumentException()
     {
         var list = new List<Animal>();
 
-        Assert.ThrowsAny<ArgumentException>(() =>
+        Assert.Throws<ArgumentException>(() =>
             new Enclosure("1", "1", list));
     }
 
     [Fact]
-    public void ListIsFull()
+    public void Constructor_MoreThanMaxCapacity_ThrowsArgumentOutOfRangeException()
     {
         var list = new List<Animal>();
 
@@ -46,22 +46,33 @@ public class EnclosureTests
             list.Add(new Animal("1", "1", Gender.Male));
         }
 
-        Assert.ThrowsAny<ArgumentException>(() =>
+        Assert.Throws<ArgumentOutOfRangeException>(() =>
             new Enclosure("1", "1", list));
     }
 
     [Fact]
-    public void CountByGenderIsWork()
+    public void CountByGender_ReturnsCountOfAnimalsWithGender()
     {
-        var list = new List<Animal>();
-
-        for (int i = 0; i < 5; i++)
+        var animals = new List<Animal>
         {
-            list.Add(new Animal("1", "1", Gender.Male));
-        }
+            new("Лев", "Р-р-р!", Gender.Male),
+            new("Лев", "Р-р-р!", Gender.Male),
+            new("Львица", "Р-р-р!", Gender.Female),
+        };
+        var enclosure = new Enclosure("Саванна", "Жаркая саванна", animals);
 
-        var enclosure = new Enclosure("1", "1", list);
-        
-        Assert.Equal(5, enclosure.CountByGender(Gender.Male));
+        Assert.Equal(2, enclosure.CountByGender(Gender.Male));
+        Assert.Equal(1, enclosure.CountByGender(Gender.Female));
+    }
+    
+    [Fact]
+    public void Constructor_CopiesList_ExternalChangesDoNotAffectEnclosure()
+    {
+        var animals = new List<Animal> { new("Лев", "Р-р-р!", Gender.Male) };
+        var enclosure = new Enclosure("Саванна", "Жаркая саванна", animals);
+
+        animals.Add(new Animal("Волк", "У-у-у!", Gender.Male));
+
+        Assert.Single(enclosure.GetAnimals());
     }
 }

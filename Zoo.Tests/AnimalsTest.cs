@@ -15,7 +15,7 @@ public class AnimalsTest
     }
 
     [Fact]
-    public void TypeAnimalError()
+    public void CreateAnimal_UnknownType_ThrowsArgumentException()
     {
         Assert.Throws<ArgumentException>(() =>
             AnimalFactory.CreateAnimal((AnimalType)999));
