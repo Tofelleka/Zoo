@@ -6,9 +6,12 @@ namespace Zoo.Tests;
 public class EnclosureTests
 {
     [Theory]
-    [InlineData("", "")]
-    [InlineData(" ", " ")]
-    [InlineData(null, null)]
+    [InlineData("Саванна", "")]
+    [InlineData("Саванна", " ")]
+    [InlineData("Саванна", null)]
+    [InlineData("", "Пучтыня")]
+    [InlineData(" ", "Пучтыня")]
+    [InlineData(null, "Пучтыня")]
     public void Constructor_NameOrDescriptionNullOrWhiteSpace_ThrowsArgumentException(string? name, string? description)
     {
         var list = new List<Animal>

@@ -2,26 +2,30 @@ namespace Zoo;
 
 public static class Utils
 {
+    private const int NumberOfAttempts = 10;
+
     private static readonly Random Random = new Random();
 
     internal static int GetRandomNumber(int min, int max) => Random.Next(min, max);
 
     internal static int ReadNumber()
     {
-        var number = -1;
+        var count = 0;
 
-        while (number < 0)
+        while (count >= NumberOfAttempts)
         {
             if (int.TryParse(Console.ReadLine(), out int userInput) && userInput >= 0)
             {
-                number = userInput;
+                return userInput;
             }
             else
             {
-                Console.WriteLine("Требуется положительное число или 0.");
+                Console.WriteLine("Число должно быть больше или равно нулю!.");
+
+                count++;
             }
         }
 
-        return number;
+        throw new ArgumentException("Превышено количество попыток ввода!");
     }
 }

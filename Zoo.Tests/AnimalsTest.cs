@@ -5,9 +5,12 @@ namespace Zoo.Tests;
 public class AnimalsTest
 {
     [Theory]
-    [InlineData("", "")]
-    [InlineData(" ", " ")]
-    [InlineData(null, null)]
+    [InlineData(null, "Рык")]
+    [InlineData("", "Рык")]
+    [InlineData(" ", "Рык")]
+    [InlineData("Лев", null)]
+    [InlineData("Лев", "")]
+    [InlineData("Лев", " ")]
     public void TestNameAndSoundWhenNullOrEmpty(string? name, string? sound)
     {
         Assert.ThrowsAny<ArgumentException>(() =>
