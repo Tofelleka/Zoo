@@ -10,22 +10,23 @@ public static class Utils
 
     internal static int ReadNumber()
     {
-        var count = 0;
-
-        while (count >= NumberOfAttempts)
+        while (true)
         {
-            if (int.TryParse(Console.ReadLine(), out int userInput) && userInput >= 0)
+            var userInput = Console.ReadLine();
+
+            if (userInput == null)
             {
-                return userInput;
+                throw new Exception("Консоль ввода вернула null!");
+            }
+
+            if (int.TryParse(Console.ReadLine(), out var number) && number >= 0)
+            {
+                return number;
             }
             else
             {
                 Console.WriteLine("Число должно быть больше или равно нулю!.");
-
-                count++;
             }
         }
-
-        throw new ArgumentException("Превышено количество попыток ввода!");
     }
 }
