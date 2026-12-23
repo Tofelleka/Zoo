@@ -2,8 +2,6 @@ namespace Zoo;
 
 public static class Utils
 {
-    private const int NumberOfAttempts = 10;
-
     private static readonly Random Random = new Random();
 
     internal static int GetRandomNumber(int min, int max) => Random.Next(min, max);
