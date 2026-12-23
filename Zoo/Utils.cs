@@ -8,7 +8,7 @@ public static class Utils
 
     internal static int GetRandomNumber(int min, int max) => Random.Next(min, max);
 
-    internal static int ReadNumber()
+    internal static int? ReadNumber()
     {
         while (true)
         {
@@ -16,16 +16,16 @@ public static class Utils
 
             if (userInput == null)
             {
-                throw new Exception("Консоль ввода вернула null!");
+                return null;
             }
 
-            if (int.TryParse(Console.ReadLine(), out var number) && number >= 0)
+            if (int.TryParse(userInput, out var number) && number >= 0)
             {
                 return number;
             }
             else
             {
-                Console.WriteLine("Число должно быть больше или равно нулю!.");
+                Console.WriteLine("Число должно быть не отрицаельное!");
             }
         }
     }

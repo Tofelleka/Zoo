@@ -27,7 +27,7 @@ namespace Zoo
 
                 Illustrator.ShowMainMenu(enclosureLines, menuLines);
 
-                var userInput = Utils.ReadNumber();
+                var userInput = GetNumberEnclosure(Utils.ReadNumber());
 
                 if (userInput == ExitCommand)
                 {
@@ -59,6 +59,16 @@ namespace Zoo
             int females = enclosure.CountByGender(Gender.Female);
 
             Illustrator.ShowEnclosureInfo(enclosure.Name, enclosure.Description, animalLines, males, females);
+        }
+
+        private int GetNumberEnclosure(int? number)
+        {
+            if (number != null)
+            {
+                return (int)number;
+            }
+            
+            throw new Exception("Не вышло получить число!");
         }
     }
 }

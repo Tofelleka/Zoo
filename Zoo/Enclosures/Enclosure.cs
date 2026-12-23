@@ -30,7 +30,7 @@ namespace Zoo.Enclosures
         internal string Name { get; }
         internal string Description { get; }
 
-        internal IReadOnlyList<Animal> GetAnimals() => new List<Animal>(_animals);
+        internal List<Animal> GetAnimals() => new List<Animal>(_animals);
 
         internal int CountByGender(Gender gender) => _animals.Count(animal => animal.Gender == gender);
     }

@@ -21,7 +21,7 @@ namespace Zoo.Enclosures
 
                     for (var j = 0; j < quantityAnimals; j++)
                     {
-                        animals.Add(AnimalFactory.CreateAnimal(data.animalType));
+                        animals.Add(AnimalFactory.CreateAnimal(data.animalType, RandomGender.GetRandomGender()));
                     }
 
                     enclosures.Add(new Enclosure(data.name, data.description, animals));
