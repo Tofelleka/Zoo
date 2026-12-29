@@ -4,20 +4,24 @@ namespace Zoo.Enclosures
 {
     internal sealed class EnclosureFactory
     {
+        private readonly Random _random;
+        
         private readonly AnimalFactory _animalFactory;
         
-        internal EnclosureFactory(AnimalFactory animalFactory)
+        internal EnclosureFactory(Random random,AnimalFactory animalFactory)
         {
+            ArgumentNullException.ThrowIfNull(random, nameof(random));
             ArgumentNullException.ThrowIfNull(animalFactory, nameof(animalFactory));
             
             _animalFactory = animalFactory;
+            _random = random;
         }
         
-        internal List<Enclosure> CreateEnclosures(Random random, EnclosureType[] types)
+        internal List<Enclosure> CreateEnclosures()
         {
-            ArgumentNullException.ThrowIfNull(random, nameof(random));
-            
             var enclosures = new List<Enclosure>();
+            
+            EnclosureType[] types = Enum.GetValues<EnclosureType>();
 
             foreach (var type in types)
             {
@@ -25,12 +29,12 @@ namespace Zoo.Enclosures
                 {
                     var animals = new List<Animal>();
 
-                    var quantityAnimals = random.Next(EnclosureConfigurations.MinCapacity,
+                    var quantityAnimals = _random.Next(EnclosureConfigurations.MinCapacity,
                         EnclosureConfigurations.MaxCapacity + 1);
 
                     for (var j = 0; j < quantityAnimals; j++)
                     {
-                        animals.Add(_animalFactory.CreateAnimal(data.animalType, random));
+                        animals.Add(_animalFactory.CreateAnimal(data.animalType));
                     }
 
                     enclosures.Add(new Enclosure(data.name, data.description, animals));

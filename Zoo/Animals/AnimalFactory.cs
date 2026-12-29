@@ -2,19 +2,24 @@ namespace Zoo.Animals;
 
 internal sealed class AnimalFactory
 {
+    private readonly Random _random;
+    
     private readonly Gender[] _genders;
     
-    internal AnimalFactory(Gender[] genders)
+    internal AnimalFactory(Random random)
     {
-        _genders = genders;
+        ArgumentNullException.ThrowIfNull(random, nameof(random));
+
+        _random = random;
+        _genders = Enum.GetValues<Gender>();
     }
     
-    internal Animal CreateAnimal(AnimalType type, Random random)
+    internal Animal CreateAnimal(AnimalType type)
     {
         return AnimalConfigurations.Animals.TryGetValue(type, out var data)
-            ? new Animal(data.name, data.sound, GetRandomGender(random))
+            ? new Animal(data.name, data.sound, GetRandomGender())
             : throw new ArgumentException("Неизвестный тип животного!", nameof(type));
     }
     
-    private Gender GetRandomGender(Random random) => _genders[random.Next(_genders.Length)];
+    private Gender GetRandomGender() => _genders[_random.Next(_genders.Length)];
 }

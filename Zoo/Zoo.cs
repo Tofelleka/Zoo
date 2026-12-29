@@ -6,11 +6,16 @@ namespace Zoo
     {
         private readonly IReadOnlyList<Enclosure> _enclosures;
 
-        internal Zoo(Random random, IReadOnlyList<Enclosure> enclosures)
+        internal Zoo(IReadOnlyList<Enclosure> enclosures)
         {
-            ArgumentNullException.ThrowIfNull(random, nameof(random));
+            ArgumentNullException.ThrowIfNull(enclosures, nameof(enclosures));
 
-            _enclosures = enclosures;
+            if (enclosures.Count == 0)
+            {
+                throw new ArgumentOutOfRangeException(nameof(enclosures));
+            }
+
+            _enclosures = [.. enclosures];
         }
 
         internal List<Enclosure> GetEnclosures()

@@ -11,7 +11,7 @@ namespace Zoo
 
         internal ZooObserver(Zoo zoo)
         {
-            ArgumentNullException.ThrowIfNull(_zoo);
+            ArgumentNullException.ThrowIfNull(zoo);
 
             _zoo = zoo;
         }

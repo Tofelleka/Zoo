@@ -20,10 +20,10 @@ public class AnimalsTests
     [Fact]
     public void CreateAnimal_UnknownType_ThrowsArgumentException()
     {
-        var factory = new AnimalFactory(Enum.GetValues<Gender>());
+        var factory = new AnimalFactory(new Random());
         
         Assert.Throws<ArgumentException>(() =>
-            factory.CreateAnimal((AnimalType)999, new Random()));
+            factory.CreateAnimal((AnimalType)999));
     }
     
     [Fact]
