@@ -63,7 +63,7 @@ namespace Zoo
             var animals = enclosure.GetAnimals();
 
             var animalLines = animals.Select((animal) =>
-                    $"  - {animal.Name} ({Illustrator.GetStringGender(animal)}) издает звук: {animal.Sound}")
+                    $"  - {animal.Name} ({Illustrator.GetStringGender(animal.Gender)}) издает звук: {animal.Sound}")
                 .ToList();
 
             var males = enclosure.CountByGender(Gender.Male);

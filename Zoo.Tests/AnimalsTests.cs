@@ -2,7 +2,7 @@ using Zoo.Animals;
 
 namespace Zoo.Tests;
 
-public class AnimalsTest
+public class AnimalsTests
 {
     [Theory]
     [InlineData(null, "Рык")]
@@ -27,7 +27,7 @@ public class AnimalsTest
     }
     
     [Fact]
-    public void EqualTypeAndConfiguration()
+    public void Configurations_CoverAllEnumValues()
     {
         AnimalType[] listType  = Enum.GetValues<AnimalType>();
 

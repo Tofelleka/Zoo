@@ -9,9 +9,9 @@ public class EnclosureTests
     [InlineData("Саванна", "")]
     [InlineData("Саванна", " ")]
     [InlineData("Саванна", null)]
-    [InlineData("", "Пучтыня")]
-    [InlineData(" ", "Пучтыня")]
-    [InlineData(null, "Пучтыня")]
+    [InlineData("", "Пуcтыня")]
+    [InlineData(" ", "Пуcтыня")]
+    [InlineData(null, "Пуcтыня")]
     public void Constructor_NameOrDescriptionNullOrWhiteSpace_ThrowsArgumentException(string? name, string? description)
     {
         var list = new List<Animal>
@@ -44,13 +44,39 @@ public class EnclosureTests
     {
         var list = new List<Animal>();
 
-        for (int i = 0; i <= EnclosureConfigurations.MaxCapacity; i++)
+        for (var i = 0; i <= EnclosureConfigurations.MaxCapacity; i++)
         {
             list.Add(new Animal("1", "1", Gender.Male));
         }
 
         Assert.Throws<ArgumentOutOfRangeException>(() =>
             new Enclosure("1", "1", list));
+    }
+    
+    [Fact]
+    public void MinCapacityIsWork()
+    {
+        var list = new List<Animal>();
+
+        for (var i = 0; i < EnclosureConfigurations.MinCapacity; i++)
+        {
+            list.Add(new Animal("1", "1", Gender.Male));
+        }
+
+        Assert.Equal(EnclosureConfigurations.MinCapacity, list.Count);
+    }
+    
+    [Fact]
+    public void MaxCapacityIsWork()
+    {
+        var list = new List<Animal>();
+
+        for (var i = 0; i < EnclosureConfigurations.MaxCapacity; i++)
+        {
+            list.Add(new Animal("1", "1", Gender.Male));
+        }
+
+        Assert.Equal(EnclosureConfigurations.MaxCapacity, list.Count);
     }
 
     [Fact]
@@ -67,7 +93,7 @@ public class EnclosureTests
         Assert.Equal(2, enclosure.CountByGender(Gender.Male));
         Assert.Equal(1, enclosure.CountByGender(Gender.Female));
     }
-    
+
     [Fact]
     public void Constructor_CopiesList_ExternalChangesDoNotAffectEnclosure()
     {
@@ -80,9 +106,9 @@ public class EnclosureTests
     }
 
     [Fact]
-    public void EqualTypeAndConfiguration()
+    public void Configurations_CoverAllEnumValues()
     {
-        EnclosureType[] listType  = Enum.GetValues<EnclosureType>();
+        EnclosureType[] listType = Enum.GetValues<EnclosureType>();
 
         foreach (var type in listType)
         {

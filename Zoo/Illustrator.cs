@@ -4,7 +4,7 @@ namespace Zoo
 {
     internal static class Illustrator
     {
-        internal static void ShowMainMenu(List<string> enclosureLines, List<string> menuLines)
+        internal static void ShowMainMenu(IReadOnlyList<string> enclosureLines, List<string> menuLines)
         {
             Console.Clear();
             Console.ForegroundColor = ConsoleColor.Cyan;
@@ -60,7 +60,7 @@ namespace Zoo
             Console.ReadKey();
         }
         
-        internal static string GetStringGender(Animal animal) =>
-            animal.Gender == Gender.Male ? "Самец" : "Самка";
+        internal static string GetStringGender(Gender gender) =>
+            gender == Gender.Male ? "Самец" : "Самка";
     }
 }

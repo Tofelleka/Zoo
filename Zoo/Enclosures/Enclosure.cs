@@ -4,9 +4,9 @@ namespace Zoo.Enclosures
 {
     internal sealed class Enclosure
     {
-        private readonly List<Animal> _animals;
+        private readonly IReadOnlyList<Animal> _animals;
 
-        internal Enclosure(string name, string description, List<Animal> animals)
+        internal Enclosure(string name, string description, IReadOnlyList<Animal> animals)
         {
             ArgumentException.ThrowIfNullOrWhiteSpace(name);
             ArgumentException.ThrowIfNullOrWhiteSpace(description);
