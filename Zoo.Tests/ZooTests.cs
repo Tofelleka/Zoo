@@ -6,35 +6,43 @@ namespace Zoo.Tests;
 public class ZooTests
 {
     [Fact]
-    public void ListIsNull()
+    public void Constructor_NullList_ThrowsArgumentNullException()
     {
         Assert.Throws<ArgumentNullException>(() => new Zoo(null!));
     }
 
     [Fact]
-    public void ListIsEmpty()
+    public void Constructor_EmptyList_ThrowsArgumentOutOfRangeException()
     {
-        List<Enclosure> enclosures = [];
-        
+        var enclosures = new List<Enclosure>();
+
         Assert.Throws<ArgumentOutOfRangeException>(() => new Zoo(enclosures));
     }
 
     [Fact]
-    public void CopyList()
+    public void Constructor_CopiesList_ExternalChangesDoNotAffectZoo()
     {
-        var random = new Random();
-        
-        var factory = new EnclosureFactory(random, new AnimalFactory(random));
+        var source = new List<Enclosure> { CreateEnclosure() };
 
-        var enclosures = factory.CreateEnclosures();
-        
-        var zoo = new Zoo(enclosures);
+        var zoo = new Zoo(source);
+        source.Clear();
 
-        var temp = zoo.GetEnclosures();
-        
-        temp.Clear();
-
-        Assert.False(zoo.GetEnclosures().Equals(temp));
-        Assert.False(zoo.GetEnclosures().Count == temp.Count);
+        Assert.Single(zoo.GetEnclosures());
     }
+
+    [Fact]
+    public void GetEnclosures_ReturnsCopy()
+    {
+        var zoo = new Zoo(new List<Enclosure> { CreateEnclosure() });
+
+        var first = zoo.GetEnclosures();
+        var second = zoo.GetEnclosures();
+
+        Assert.NotSame(first, second);
+        Assert.Single(first);
+    }
+
+    private static Enclosure CreateEnclosure() =>
+        new("Саванна", "Жаркая саванна",
+            new List<Animal> { new("Лев", "Р-р-р!", Gender.Male) });
 }

@@ -1,4 +1,4 @@
-﻿using Zoo.Enclosures;
+using Zoo.Enclosures;
 
 namespace Zoo
 {
@@ -8,7 +8,7 @@ namespace Zoo
 
         internal Zoo(IReadOnlyList<Enclosure> enclosures)
         {
-            ArgumentNullException.ThrowIfNull(enclosures, nameof(enclosures));
+            ArgumentNullException.ThrowIfNull(enclosures);
 
             if (enclosures.Count == 0)
             {
@@ -18,9 +18,6 @@ namespace Zoo
             _enclosures = [.. enclosures];
         }
 
-        internal List<Enclosure> GetEnclosures()
-        {
-            return [.. _enclosures];
-        }
+        internal IReadOnlyList<Enclosure> GetEnclosures() => [.. _enclosures];
     }
 }

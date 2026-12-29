@@ -2,13 +2,15 @@ namespace Zoo;
 
 internal static class Utils
 {
-    internal static int? ReadNumber()
+    internal static int? ReadNumber() => ReadNumber(Console.In, Console.Out);
+
+    internal static int? ReadNumber(TextReader input, TextWriter output)
     {
         while (true)
         {
-            var userInput = Console.ReadLine();
+            var userInput = input.ReadLine();
 
-            if (userInput == null)
+            if (userInput is null)
             {
                 return null;
             }
@@ -17,10 +19,8 @@ internal static class Utils
             {
                 return number;
             }
-            else
-            {
-                Console.WriteLine("Введите целое неотрицательное число!");
-            }
+
+            output.WriteLine("Введите целое неотрицательное число!");
         }
     }
 }

@@ -11,7 +11,7 @@ public class AnimalsTests
     [InlineData("Лев", null)]
     [InlineData("Лев", "")]
     [InlineData("Лев", " ")]
-    public void TestNameAndSoundWhenNullOrEmpty(string? name, string? sound)
+    public void Constructor_NameOrSoundNullOrWhiteSpace_ThrowsArgumentException(string? name, string? sound)
     {
         Assert.ThrowsAny<ArgumentException>(() =>
             new Animal(name!, sound!, Gender.Male));
@@ -29,45 +29,26 @@ public class AnimalsTests
     [Fact]
     public void Configurations_CoverAllEnumValues()
     {
-        AnimalType[] listType = Enum.GetValues<AnimalType>();
-
-        foreach (var type in listType)
+        foreach (var type in Enum.GetValues<AnimalType>())
         {
             Assert.True(AnimalConfigurations.Animals.ContainsKey(type));
         }
     }
 
     [Theory]
-    [InlineData("Лев", "Р-р-р!", AnimalType.Lion)]
-    [InlineData("Волк", "Аууууууфф", AnimalType.Wolf)]
-    [InlineData("Утка", "Кря-кря", AnimalType.Drake)]
-    [InlineData("Ворона", "Кар-кар", AnimalType.Crow)]
-    public void ConfaUndAnimal(string name, string sound, AnimalType type)
+    [InlineData(AnimalType.Lion)]
+    [InlineData(AnimalType.Wolf)]
+    [InlineData(AnimalType.Drake)]
+    [InlineData(AnimalType.Crow)]
+    public void CreateAnimal_KnownType_ReturnsAnimalFromConfiguration(AnimalType type)
     {
-        var data = AnimalConfigurations.Animals[type];
-
-        Assert.True(string.Equals(name, data.name) && string.Equals(sound, data.sound));
-    }
-
-    [Fact]
-    public void GenderInGenders()
-    {
-        Gender[] gender = Enum.GetValues<Gender>();
-
         var factory = new AnimalFactory(new Random());
+        var expected = AnimalConfigurations.Animals[type];
 
-        var count = 0;
-        
-        for(var i = 0; i < 10; i++)
-        {
-            var temp = factory.CreateAnimal(AnimalType.Lion);
+        var animal = factory.CreateAnimal(type);
 
-            if (gender.Contains(temp.Gender))
-            {
-                count++;
-            }
-        }
-        
-        Assert.Equal(10, count);
+        Assert.Equal(expected.name, animal.Name);
+        Assert.Equal(expected.sound, animal.Sound);
+        Assert.Contains(animal.Gender, Enum.GetValues<Gender>());
     }
 }

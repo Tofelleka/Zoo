@@ -1,4 +1,4 @@
-﻿using Zoo.Animals;
+using Zoo.Animals;
 
 namespace Zoo.Enclosures
 {
@@ -41,7 +41,7 @@ namespace Zoo.Enclosures
                 }
                 else
                 {
-                    throw new ArgumentException("Неизвестный тип вольера!");
+                    throw new ArgumentException("Неизвестный тип вольера!", nameof(type));
                 }
             }
 

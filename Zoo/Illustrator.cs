@@ -1,10 +1,10 @@
-﻿using Zoo.Animals;
+using Zoo.Animals;
 
 namespace Zoo
 {
     internal static class Illustrator
     {
-        internal static void ShowMainMenu(IReadOnlyList<string> enclosureLines, List<string> menuLines)
+        internal static void ShowMainMenu(IReadOnlyList<string> enclosureLines, IReadOnlyList<string> menuLines)
         {
             Console.Clear();
             Console.ForegroundColor = ConsoleColor.Cyan;
@@ -29,7 +29,7 @@ namespace Zoo
             Console.WriteLine("======================================================================");
         }
 
-        internal static void ShowEnclosureInfo(string name, string description, List<string> animalLines, int males, int females)
+        internal static void ShowEnclosureInfo(string name, string description, IReadOnlyList<string> animalLines, int males, int females)
         {
             Console.Clear();
             Console.ForegroundColor = ConsoleColor.Yellow;

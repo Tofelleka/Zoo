@@ -115,18 +115,27 @@ public class EnclosureTests
     }
 
     [Fact]
-    public void AnimalInEnclosure()
+    public void CreateEnclosures_CreatesAllTypesWithConfiguredAnimals()
     {
         var random = new Random();
-
         var factory = new EnclosureFactory(random, new AnimalFactory(random));
 
         var enclosures = factory.CreateEnclosures();
-        
+
+        Assert.Equal(Enum.GetValues<EnclosureType>().Length, enclosures.Count);
+
         foreach (var enclosure in enclosures)
         {
-            Assert.True(enclosure.GetAnimals().Count is <= EnclosureConfigurations.MaxCapacity
-                and >= EnclosureConfigurations.MinCapacity);
+            var configuration = EnclosureConfigurations.Enclosures.Values
+                .Single(data => data.name == enclosure.Name);
+            var expectedAnimalName = AnimalConfigurations.Animals[configuration.animalType].name;
+
+            Assert.InRange(enclosure.GetAnimals().Count,
+                EnclosureConfigurations.MinCapacity,
+                EnclosureConfigurations.MaxCapacity);
+
+            Assert.All(enclosure.GetAnimals(),
+                animal => Assert.Equal(expectedAnimalName, animal.Name));
         }
     }
 }
