@@ -2,13 +2,19 @@
 
 namespace Zoo
 {
-    internal class Zoo
+    internal sealed class Zoo
     {
+        private readonly EnclosureFactory _enclosureFactory;
+        
         private readonly List<Enclosure> _enclosures;
 
-        internal Zoo()
+        internal Zoo(Random random, EnclosureFactory enclosureFactory)
         {
-            _enclosures = EnclosureFactory.CreateEnclosures();
+            ArgumentNullException.ThrowIfNull(random, nameof(random));
+            ArgumentNullException.ThrowIfNull(enclosureFactory, nameof(enclosureFactory));
+            
+            _enclosureFactory = enclosureFactory;
+            _enclosures = _enclosureFactory.CreateEnclosures();
         }
 
         internal List<Enclosure> GetEnclosures()

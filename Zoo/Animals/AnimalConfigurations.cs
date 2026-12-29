@@ -1,5 +1,11 @@
 namespace Zoo.Animals;
 
+internal enum Gender
+{
+    Female = 0,
+    Male = 1
+}
+
 internal enum AnimalType
 {
     Leon = 0,

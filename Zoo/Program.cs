@@ -2,10 +2,10 @@
 {
     internal class Program
     {
-        static void Main(string[] args)
+         internal static void Main(string[] args)
         {
-            Zoo zoo = new Zoo();
-            ZooObserver observer = new ZooObserver(zoo);
+            ZooObserver observer = new ZooObserver();
+            
             observer.Run();
         }
     }

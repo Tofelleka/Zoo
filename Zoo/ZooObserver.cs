@@ -3,11 +3,22 @@ using Zoo.Enclosures;
 
 namespace Zoo
 {
-    internal class ZooObserver(Zoo zoo)
+    internal class ZooObserver
     {
         private const int ExitCommand = 0;
 
-        private readonly Zoo _zoo = zoo ?? throw new ArgumentNullException(nameof(zoo));
+        private readonly Random _random;
+        private readonly AnimalFactory _animalFactory;
+        private readonly EnclosureFactory _enclosureFactory;
+        private readonly Zoo _zoo;
+
+        internal ZooObserver()
+        {
+            _random = new Random();
+            _animalFactory = new AnimalFactory(_random);
+            _enclosureFactory = new EnclosureFactory(_random, _animalFactory);
+            _zoo = new Zoo(_random, _enclosureFactory);
+        }
 
         internal void Run()
         {
@@ -55,8 +66,8 @@ namespace Zoo
                     $"  - {animal.Name} ({Illustrator.GetStringGender(animal)}) издает звук: {animal.Sound}")
                 .ToList();
 
-            int males = enclosure.CountByGender(Gender.Male);
-            int females = enclosure.CountByGender(Gender.Female);
+            var males = enclosure.CountByGender(Gender.Male);
+            var females = enclosure.CountByGender(Gender.Female);
 
             Illustrator.ShowEnclosureInfo(enclosure.Name, enclosure.Description, animalLines, males, females);
         }
