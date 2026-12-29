@@ -19,7 +19,7 @@ internal static class EnclosureConfigurations
         IReadOnlyDictionary<EnclosureType, ( AnimalType animalType, string name, string description)>
         Enclosures = new Dictionary<EnclosureType, ( AnimalType animalType, string name, string description)>
         {
-            { EnclosureType.Savannah, (AnimalType.Leon, "Саванна", "Жаркая саванна с хищными кошками.") },
+            { EnclosureType.Savannah, (AnimalType.Lion, "Саванна", "Жаркая саванна с хищными кошками.") },
             { EnclosureType.Forest, (AnimalType.Wolf, "Лес", "Густой лес с волками.") },
             { EnclosureType.Pond, (AnimalType.Drake, "Пруд", "Водоём с птицами.") },
             { EnclosureType.Suburb, (AnimalType.Crow, "Пригород", "Пригородный участок с воронами.") }

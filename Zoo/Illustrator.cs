@@ -43,18 +43,6 @@ namespace Zoo
             Console.WriteLine("  ЖИВОТНЫЕ В ВОЛЬЕРЕ:");
             Console.WriteLine("  ---------------------------------");
 
-            if (animalLines.Count == 0)
-            {
-                Console.WriteLine("  (вольер пуст)");
-            }
-            else
-            {
-                foreach (string line in animalLines)
-                {
-                    Console.WriteLine(line);
-                }
-            }
-
             Console.WriteLine("  ---------------------------------");
             Console.ForegroundColor = ConsoleColor.Green;
             Console.WriteLine($"  Статистика: Самцов - {males}, Самок - {females}");
