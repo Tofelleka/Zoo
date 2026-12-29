@@ -9,9 +9,9 @@ public class EnclosureTests
     [InlineData("Саванна", "")]
     [InlineData("Саванна", " ")]
     [InlineData("Саванна", null)]
-    [InlineData("", "Пуcтыня")]
-    [InlineData(" ", "Пуcтыня")]
-    [InlineData(null, "Пуcтыня")]
+    [InlineData("", "Пустыня")]
+    [InlineData(" ", "Пустыня")]
+    [InlineData(null, "Пустыня")]
     public void Constructor_NameOrDescriptionNullOrWhiteSpace_ThrowsArgumentException(string? name, string? description)
     {
         var list = new List<Animal>

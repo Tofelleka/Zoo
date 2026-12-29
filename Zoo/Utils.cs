@@ -1,6 +1,6 @@
 namespace Zoo;
 
-public static class Utils
+internal static class Utils
 {
     internal static int? ReadNumber()
     {
@@ -19,7 +19,7 @@ public static class Utils
             }
             else
             {
-                Console.WriteLine("Число должно быть не отрицаельное!");
+                Console.WriteLine("Введите целое неотрицательное число!");
             }
         }
     }
