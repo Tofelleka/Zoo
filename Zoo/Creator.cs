@@ -10,9 +10,9 @@ public sealed class Creator
     internal Creator()
     {
         var random = new Random();
-        var animalFactory = new AnimalFactory(random);
-        var enclosureFactory = new EnclosureFactory(random, animalFactory);
-        var zoo = new Zoo(random, enclosureFactory);
+        var animalFactory = new AnimalFactory(Enum.GetValues<Gender>());
+        var enclosureFactory = new EnclosureFactory(animalFactory);
+        var zoo = new Zoo(random, enclosureFactory.CreateEnclosures(random, Enum.GetValues<EnclosureType>()));
         _zooObserver = new ZooObserver(zoo);
     }
 
