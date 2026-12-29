@@ -52,7 +52,7 @@ public class EnclosureTests
         Assert.Throws<ArgumentOutOfRangeException>(() =>
             new Enclosure("1", "1", list));
     }
-    
+
     [Fact]
     public void Constructor_MinCapacity_IsValid()
     {
@@ -111,6 +111,22 @@ public class EnclosureTests
         foreach (var type in listType)
         {
             Assert.True(EnclosureConfigurations.Enclosures.ContainsKey(type));
+        }
+    }
+
+    [Fact]
+    public void AnimalInEnclosure()
+    {
+        var random = new Random();
+
+        var factory = new EnclosureFactory(random, new AnimalFactory(random));
+
+        var enclosures = factory.CreateEnclosures();
+        
+        foreach (var enclosure in enclosures)
+        {
+            Assert.True(enclosure.GetAnimals().Count is <= EnclosureConfigurations.MaxCapacity
+                and >= EnclosureConfigurations.MinCapacity);
         }
     }
 }
