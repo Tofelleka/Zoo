@@ -4,9 +4,9 @@
     {
          internal static void Main(string[] args)
         {
-            ZooObserver observer = new ZooObserver();
+            Creator creator = new Creator();
             
-            observer.Run();
+            creator.Run();
         }
     }
 }

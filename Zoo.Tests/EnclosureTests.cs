@@ -54,29 +54,27 @@ public class EnclosureTests
     }
     
     [Fact]
-    public void MinCapacityIsWork()
+    public void Constructor_MinCapacity_IsValid()
     {
-        var list = new List<Animal>();
+        var animals = Enumerable.Range(0, EnclosureConfigurations.MinCapacity)
+            .Select(_ => new Animal("Лев", "Р-р-р!", Gender.Male))
+            .ToList();
 
-        for (var i = 0; i < EnclosureConfigurations.MinCapacity; i++)
-        {
-            list.Add(new Animal("1", "1", Gender.Male));
-        }
+        var enclosure = new Enclosure("Саванна", "Жаркая саванна", animals);
 
-        Assert.Equal(EnclosureConfigurations.MinCapacity, list.Count);
+        Assert.Single(enclosure.GetAnimals());
     }
-    
+
     [Fact]
-    public void MaxCapacityIsWork()
+    public void Constructor_MaxCapacity_IsValid()
     {
-        var list = new List<Animal>();
+        var animals = Enumerable.Range(0, EnclosureConfigurations.MaxCapacity)
+            .Select(_ => new Animal("Лев", "Р-р-р!", Gender.Male))
+            .ToList();
 
-        for (var i = 0; i < EnclosureConfigurations.MaxCapacity; i++)
-        {
-            list.Add(new Animal("1", "1", Gender.Male));
-        }
+        var enclosure = new Enclosure("Саванна", "Жаркая саванна", animals);
 
-        Assert.Equal(EnclosureConfigurations.MaxCapacity, list.Count);
+        Assert.Equal(EnclosureConfigurations.MaxCapacity, enclosure.GetAnimals().Count);
     }
 
     [Fact]

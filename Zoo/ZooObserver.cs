@@ -7,17 +7,13 @@ namespace Zoo
     {
         private const int ExitCommand = 0;
 
-        private readonly Random _random;
-        private readonly AnimalFactory _animalFactory;
-        private readonly EnclosureFactory _enclosureFactory;
         private readonly Zoo _zoo;
 
-        internal ZooObserver()
+        internal ZooObserver(Zoo zoo)
         {
-            _random = new Random();
-            _animalFactory = new AnimalFactory(_random);
-            _enclosureFactory = new EnclosureFactory(_random, _animalFactory);
-            _zoo = new Zoo(_random, _enclosureFactory);
+            ArgumentNullException.ThrowIfNull(_zoo);
+
+            _zoo = zoo;
         }
 
         internal void Run()
@@ -38,9 +34,9 @@ namespace Zoo
 
                 Illustrator.ShowMainMenu(enclosureLines, menuLines);
 
-                var userInput = GetNumberEnclosure(Utils.ReadNumber());
+                var userInput = Utils.ReadNumber();
 
-                if (userInput == ExitCommand)
+                if (userInput is ExitCommand or null)
                 {
                     break;
                 }
@@ -49,7 +45,7 @@ namespace Zoo
 
                 if (userInput >= 0 && userInput < enclosures.Count)
                 {
-                    VisitEnclosure(enclosures[userInput]);
+                    VisitEnclosure(enclosures[(int)userInput]);
                 }
                 else
                 {
@@ -70,16 +66,6 @@ namespace Zoo
             var females = enclosure.CountByGender(Gender.Female);
 
             Illustrator.ShowEnclosureInfo(enclosure.Name, enclosure.Description, animalLines, males, females);
-        }
-
-        private int GetNumberEnclosure(int? number)
-        {
-            if (number != null)
-            {
-                return (int)number;
-            }
-            
-            throw new Exception("Не вышло получить число!");
         }
     }
 }
