@@ -6,7 +6,7 @@ internal enum Gender
     Male = 1
 }
 
-internal enum AnimalType
+public enum AnimalType
 {
     Lion = 0,
     Wolf = 1,
